@@ -1,0 +1,37 @@
+++ printf 'def divide(a, b):\n    if b == 0:\n        return "Cannot divide by zero"\n    return a / b\n\nprint(divide(6, 3))\n'
+++ cat calculator.py
+def divide(a, b):
+    if b == 0:
+        return "Cannot divide by zero"
+    return a / b
+
+print(divide(6, 3))
+++ python calculator.py
+2.0
+++ git add calculator.py
+warning: in the working copy of 'calculator.py', LF will be replaced by CRLF the next time Git touches it
+++ git commit -m 'solve conflict'
+[main a204f69] solve conflict
+++ git push origin main
+To https://github.com/yuvraj-malethia/git-conflict-calculator.git
+   87882c9..a204f69  main -> main
+++ git pull origin main
+From https://github.com/yuvraj-malethia/git-conflict-calculator
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+++ git log --oneline --graph --all
+*   a204f69 solve conflict
+|\  
+| * 3b6d6f3 add error
+* | 5144b70 add message
+|/  
+* 87882c9 first commit
+++ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	evidence/
+
+nothing added to commit but untracked files present (use "git add" to track)

@@ -1,0 +1,92 @@
+++ git init -b main
+Initialized empty Git repository in D:/coding/C/git-conflict-calculator/.git/
+++ git add calculator.py
+warning: in the working copy of 'calculator.py', LF will be replaced by CRLF the next time Git touches it
+++ git commit -m 'first commit'
+[main (root-commit) 87882c9] first commit
+ 1 file changed, 4 insertions(+)
+ create mode 100644 calculator.py
+++ git remote add origin https://github.com/yuvraj-malethia/git-conflict-calculator.git
+++ git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To https://github.com/yuvraj-malethia/git-conflict-calculator.git
+ * [new branch]      main -> main
+++ git switch -c branch1
+Switched to a new branch 'branch1'
+++ printf 'def divide(a, b):\n    if b == 0:\n        return "Cannot divide by zero"\n    return a / b\n\nprint(divide(6, 3))\n'
+++ git commit -am 'add message'
+warning: in the working copy of 'calculator.py', LF will be replaced by CRLF the next time Git touches it
+[branch1 5144b70] add message
+ 1 file changed, 2 insertions(+)
+++ git push -u origin branch1
+remote: 
+remote: Create a pull request for 'branch1' on GitHub by visiting:        
+remote:      https://github.com/yuvraj-malethia/git-conflict-calculator/pull/new/branch1        
+remote: 
+branch 'branch1' set up to track 'origin/branch1'.
+To https://github.com/yuvraj-malethia/git-conflict-calculator.git
+ * [new branch]      branch1 -> branch1
+++ git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+++ git switch -c branch2
+Switched to a new branch 'branch2'
+++ printf 'def divide(a, b):\n    if b == 0:\n        return "Error: b is zero"\n    return a / b\n\nprint(divide(6, 3))\n'
+++ git commit -am 'add error'
+warning: in the working copy of 'calculator.py', LF will be replaced by CRLF the next time Git touches it
+[branch2 3b6d6f3] add error
+ 1 file changed, 2 insertions(+)
+++ git push -u origin branch2
+remote: 
+remote: Create a pull request for 'branch2' on GitHub by visiting:        
+remote:      https://github.com/yuvraj-malethia/git-conflict-calculator/pull/new/branch2        
+remote: 
+branch 'branch2' set up to track 'origin/branch2'.
+To https://github.com/yuvraj-malethia/git-conflict-calculator.git
+ * [new branch]      branch2 -> branch2
+++ git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+++ git merge branch1
+Updating 87882c9..5144b70
+Fast-forward
+ calculator.py | 2 ++
+ 1 file changed, 2 insertions(+)
+++ git merge branch2
+Auto-merging calculator.py
+CONFLICT (content): Merge conflict in calculator.py
+Automatic merge failed; fix conflicts and then commit the result.
+++ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   calculator.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	evidence/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+++ git diff
+diff --cc calculator.py
+index 108f517,c1a0db2..0000000
+--- a/calculator.py
++++ b/calculator.py
+@@@ -1,6 -1,6 +1,10 @@@
+  def divide(a, b):
+      if b == 0:
+++<<<<<<< HEAD
+ +        return "Cannot divide by zero"
+++=======
++         return "Error: b is zero"
+++>>>>>>> branch2
+      return a / b
+  
+  print(divide(6, 3))
